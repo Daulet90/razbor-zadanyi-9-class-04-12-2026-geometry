@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3-нұсқа: талдау — Үшбұрыш биссектрисасының қасиеті (9.1.4.16)</title>
+<style>
+  :root{--ink:#1f2933;--muted:#5b6670;--line:#d5d9de;--bg:#f6f5f1;--paper:#fff;
+        --accent:#1d3557;--soft:#e8edf4;--ok:#2e6b3f;--okbg:#e3f1e6;--bad:#9b2c2c;--badbg:#f8e1e1}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Georgia,"PT Serif",serif;font-size:20px;line-height:1.5}
+  .wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+  header.card{border-top:4px solid var(--accent)}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:24px 30px;margin-bottom:20px}
+  h1{font-size:28px;margin:0 0 6px;color:var(--accent)}
+  h2{font-size:23px;margin:0 0 12px;color:var(--accent)}
+  h3{font-size:20px;margin:18px 0 6px;color:var(--accent)}
+  .meta p{margin:3px 0;font-size:18px}
+  .ru{font-style:italic;color:var(--muted);font-size:.92em}
+  p.ru,div.ru{margin-top:2px}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+  nav a{text-decoration:none;color:var(--accent);border:1px solid var(--line);background:#fff;border-radius:4px;padding:3px 11px;font-size:17px}
+  nav a.ok{border-color:#9cc4a6;background:var(--okbg);color:var(--ok)}
+  .formula{background:var(--soft);border-left:4px solid var(--accent);padding:10px 16px;margin:10px 0;font-size:22px;text-align:center}
+  .fig{text-align:center;margin:8px 0}
+  .fig svg{max-width:100%;height:auto}
+  ul.th{padding-left:22px;margin:6px 0}
+  ul.th li{margin-bottom:8px}
+  .qhead{font-size:16px;color:var(--muted);margin-bottom:4px}
+  .qtext{font-size:21px;margin:0}
+  .opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .opt{display:flex;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:pointer;user-select:none}
+  .opt:hover{border-color:#9fb0c6}
+  .opt.sel{border-color:var(--accent);background:var(--soft)}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad);cursor:not-allowed}
+  .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+  .opt.locked{cursor:default}
+  .opt .let{font-weight:bold;min-width:24px}
+  .numrow{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  .numrow input{font-family:inherit;font-size:20px;padding:8px 12px;width:200px;border:1px solid var(--line);border-radius:4px}
+  .numrow input.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+  .numrow input.right{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .btn{font-family:inherit;font-size:17px;padding:8px 16px;border-radius:4px;cursor:pointer;border:1px solid var(--accent);background:#fff;color:var(--accent)}
+  .btn.main{background:var(--accent);color:#fff}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.reset{border-color:#999;color:#555}
+  .msg{margin-top:10px;font-weight:bold;min-height:0}
+  .msg.bad{color:var(--bad)} .msg.ok{color:var(--ok)}
+  .ans,.sol{margin-top:12px;padding:12px 16px;border-radius:4px;border:1px solid var(--line);background:#fafbfc}
+  .ans{border-left:4px solid var(--ok)}
+  .sol{border-left:4px solid var(--accent)}
+  .sol p{margin:6px 0}
+  .hidden{display:none !important}
+  @media(max-width:600px){.card{padding:18px 14px}body{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="card">
+  <h1>3-нұсқа: тапсырмаларды талдау</h1>
+  <div class="ru" style="margin-bottom:8px">Вариант 3: разбор заданий</div>
+  <div class="meta">
+    <p><b>Пән:</b> Геометрия, 9Ә сынып</p>
+    <p><b>Тақырып:</b> Үшбұрыштар ұқсастығының белгілері</p>
+    <p><b>Оқу мақсаты:</b> 9.1.4.16 үшбұрыш биссектрисасының қасиетін білу және қолдану</p>
+    <p class="ru">Цель обучения: знать и применять свойство биссектрисы треугольника</p>
+    <p><b>Мұғалім:</b> математика пәнінің мұғалімі – Кунгозин Даулет Багдашұлы</p>
+  </div>
+</header>
+
+<nav id="nav"><a href="#theory">Теория</a></nav>
+
+<section class="card" id="theory">
+  <h2>Қысқаша теория <span class="ru">/ Краткая теория</span></h2>
+
+  <h3>1. Анықтама</h3>
+  <p>Үшбұрыштың <b>биссектрисасы</b> — бұрышты қақ бөлетін сәуленің төбеден қарсы қабырғаға дейінгі кесіндісі.</p>
+  <p class="ru">Биссектриса треугольника — отрезок луча, делящего угол пополам, от вершины до противолежащей стороны.</p>
+
+  <div class="fig" id="thFig"></div>
+
+  <h3>2. Биссектриса қасиеті (теорема)</h3>
+  <p>Үшбұрыштың биссектрисасы қарсы жатқан қабырғаны <b>іргелес екі қабырғаға пропорционал</b> кесінділерге бөледі.</p>
+  <p class="ru">Биссектриса треугольника делит противолежащую сторону на отрезки, пропорциональные прилежащим сторонам.</p>
+  <div class="formula">AD — биссектриса &nbsp;⇒&nbsp; <b>BD : DC = AB : AC</b>, &nbsp; яғни &nbsp; <b>m : n = c : b</b></div>
+  <p>Пропорцияның басқа түрі: <b>BD · AC = DC · AB</b>.</p>
+  <p class="ru">Другая запись пропорции: BD · AC = DC · AB.</p>
+
+  <h3>3. Дәлелдеу идеясы (ұқсастық арқылы)</h3>
+  <p>C нүктесі арқылы AD-ға параллель түзу жүргіземіз, ол BA созындысымен E нүктесінде қиылыссын. Сонда ∠ACE = ∠CAD (айқыш бұрыштар), ∠AEC = ∠BAD (сәйкес бұрыштар), ал ∠BAD = ∠CAD. Демек, ACE үшбұрышы — тең бүйірлі, AE = AC. △BAD ∼ △BEC (AD ∥ EC), сондықтан BD : DC = BA : AE = AB : AC.</p>
+  <p class="ru">Через C проводим прямую, параллельную AD, до пересечения с продолжением BA в точке E. Тогда ∠ACE = ∠CAD (накрест лежащие), ∠AEC = ∠BAD (соответственные), а ∠BAD = ∠CAD. Значит, △ACE равнобедренный, AE = AC. △BAD ∼ △BEC (AD ∥ EC), поэтому BD : DC = BA : AE = AB : AC.</p>
+
+  <h3>4. Есептерде қолданылатын формулалар</h3>
+  <ul class="th">
+    <li>BC = a болса: &nbsp;<b>BD = a·c / (b + c)</b>, &nbsp;<b>DC = a·b / (b + c)</b>.
+      <div class="ru">Если BC = a: BD = a·c / (b + c), DC = a·b / (b + c).</div></li>
+    <li>Қатынас берілсе (мысалы, c : b = 2 : 3), BC-ны 2 + 3 = 5 тең бөлікке бөлеміз: BD = 2 бөлік, DC = 3 бөлік.
+      <div class="ru">Если дано отношение (например, 2 : 3), делим BC на 5 равных частей: BD — 2 части, DC — 3 части.</div></li>
+    <li>Тең бүйірлі үшбұрышта (AB = AC) биссектриса табанды қақ бөледі: BD = DC.
+      <div class="ru">В равнобедренном треугольнике (AB = AC) биссектриса делит основание пополам.</div></li>
+    <li>Периметр берілсе: AB + AC = P − BC, содан кейін AB : AC = BD : DC қатынасы бойынша бөлеміз.
+      <div class="ru">Если дан периметр: AB + AC = P − BC, затем делим сумму в отношении BD : DC.</div></li>
+  </ul>
+</section>
+
+<div id="tasks"></div>
+</div>
+<script>
+function triSVG(o){
+  const W=400,H=250,P=42;
+  const a=o.YZ,b=o.XZ,c=o.XY;
+  let Y=[0,0],Z=[a,0];
+  const xA=(c*c+a*a-b*b)/(2*a);
+  let X=[xA,-Math.sqrt(Math.max(c*c-xA*xA,0.0001))];
+  const t=c/(b+c);
+  let F=[Y[0]+(Z[0]-Y[0])*t,0];
+  const pts=[X,Y,Z,F];
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const s=Math.min((W-2*P)/(maxX-minX),(H-2*P-18)/(maxY-minY));
+  const ox=(W-(maxX-minX)*s)/2-minX*s, oy=P-minY*s;
+  const T=p=>[p[0]*s+ox,p[1]*s+oy];
+  [X,Y,Z,F]=[X,Y,Z,F].map(T);
+  const G=[(X[0]+Y[0]+Z[0])/3,(X[1]+Y[1]+Z[1])/3];
+  const n=o.names; // [X,Y,Z,F]
+  const f=v=>v.toFixed(1);
+  let svg=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman,serif">`;
+  // қабырғалар
+  svg+=`<polygon points="${f(X[0])},${f(X[1])} ${f(Y[0])},${f(Y[1])} ${f(Z[0])},${f(Z[1])}" fill="#f4f6f9" stroke="#1f2933" stroke-width="1.8"/>`;
+  // биссектриса
+  svg+=`<line x1="${f(X[0])}" y1="${f(X[1])}" x2="${f(F[0])}" y2="${f(F[1])}" stroke="#1d3557" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+  // бұрыш доғалары
+  const unit=(p,q)=>{const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);return[dx/L,dy/L]};
+  const arc=(u1,u2,r)=>{
+    const p1=[X[0]+u1[0]*r,X[1]+u1[1]*r],p2=[X[0]+u2[0]*r,X[1]+u2[1]*r];
+    const cr=u1[0]*u2[1]-u1[1]*u2[0];
+    const m=[(u1[0]+u2[0]),(u1[1]+u2[1])],mL=Math.hypot(m[0],m[1]);
+    const mp=[X[0]+m[0]/mL*r,X[1]+m[1]/mL*r],mo=[m[0]/mL,m[1]/mL];
+    return `<path d="M${f(p1[0])},${f(p1[1])} A${r},${r} 0 0 ${cr>0?1:0} ${f(p2[0])},${f(p2[1])}" fill="none" stroke="#1d3557" stroke-width="1.3"/>`+
+           `<line x1="${f(mp[0]-mo[0]*4)}" y1="${f(mp[1]-mo[1]*4)}" x2="${f(mp[0]+mo[0]*4)}" y2="${f(mp[1]+mo[1]*4)}" stroke="#1d3557" stroke-width="1.3"/>`;
+  };
+  const uY=unit(X,Y),uZ=unit(X,Z),uF=unit(X,F);
+  svg+=arc(uY,uF,24)+arc(uF,uZ,24);
+  // тік бұрыш
+  if(o.right){
+    const R=o.right==='Y'?Y:Z, A1=unit(R,X), A2=unit(R,o.right==='Y'?Z:Y), k=12;
+    svg+=`<polyline points="${f(R[0]+A1[0]*k)},${f(R[1]+A1[1]*k)} ${f(R[0]+A1[0]*k+A2[0]*k)},${f(R[1]+A1[1]*k+A2[1]*k)} ${f(R[0]+A2[0]*k)},${f(R[1]+A2[1]*k)}" fill="none" stroke="#1f2933" stroke-width="1.2"/>`;
+  }
+  // нүктелер мен әріптер
+  const lbl=(P0,txt)=>{const d=unit(G,P0);return `<text x="${f(P0[0]+d[0]*16)}" y="${f(P0[1]+d[1]*16+6)}" text-anchor="middle" font-size="19" font-style="italic" fill="#1f2933">${txt}</text>`;};
+  [X,Y,Z].forEach((p,i)=>{svg+=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="2.6" fill="#1f2933"/>`+lbl(p,n[i]);});
+  svg+=`<circle cx="${f(F[0])}" cy="${f(F[1])}" r="2.6" fill="#1d3557"/><text x="${f(F[0])}" y="${f(F[1]+22)}" text-anchor="middle" font-size="19" font-style="italic" fill="#1d3557">${n[3]}</text>`;
+  // ұзындық белгілері
+  const L=o.labels||{};
+  const seg=(P0,Q0,txt,dist)=>{
+    const M=[(P0[0]+Q0[0])/2,(P0[1]+Q0[1])/2];
+    let nx=-(Q0[1]-P0[1]),ny=Q0[0]-P0[0];const nl=Math.hypot(nx,ny);nx/=nl;ny/=nl;
+    if((M[0]-G[0])*nx+(M[1]-G[1])*ny<0){nx=-nx;ny=-ny;}
+    return `<text x="${f(M[0]+nx*dist)}" y="${f(M[1]+ny*dist+5)}" text-anchor="middle" font-size="17" fill="#8a1c1c">${txt}</text>`;
+  };
+  if(L.XY)svg+=seg(X,Y,L.XY,16);
+  if(L.XZ)svg+=seg(X,Z,L.XZ,16);
+  // табандағы кесінділер: F әрпімен қабаттаспас үшін аздап ығыстыру
+  if(L.YF)svg+=`<text x="${f((Y[0]+F[0])/2)}" y="${f(Y[1]+22)}" text-anchor="middle" font-size="17" fill="#8a1c1c">${L.YF}</text>`;
+  if(L.FZ)svg+=`<text x="${f((F[0]+Z[0])/2)}" y="${f(Z[1]+22)}" text-anchor="middle" font-size="17" fill="#8a1c1c">${L.FZ}</text>`;
+  if(L.YZ){
+    const yy=Math.max(Y[1],Z[1])+54;
+    svg+=`<line x1="${f(Y[0])}" y1="${f(yy-12)}" x2="${f(Z[0])}" y2="${f(yy-12)}" stroke="#8a1c1c" stroke-width="0.8"/>`+
+         `<line x1="${f(Y[0])}" y1="${f(yy-17)}" x2="${f(Y[0])}" y2="${f(yy-7)}" stroke="#8a1c1c" stroke-width="0.8"/>`+
+         `<line x1="${f(Z[0])}" y1="${f(yy-17)}" x2="${f(Z[0])}" y2="${f(yy-7)}" stroke="#8a1c1c" stroke-width="0.8"/>`+
+         `<rect x="${f((Y[0]+Z[0])/2-38)}" y="${f(yy-22)}" width="76" height="20" fill="#fff"/>`+
+         `<text x="${f((Y[0]+Z[0])/2)}" y="${f(yy-7)}" text-anchor="middle" font-size="16" fill="#8a1c1c">${L.YZ}</text>`;
+  }
+  return svg+`</svg>`;
+}
+
+
+const LET=["A","B","C","D"];
+const T=[
+ {type:"mc",
+  text:"PQR үшбұрышында QS — Q бұрышының биссектрисасы (S ∈ PR). Қай теңдік дұрыс?",
+  ru:"В треугольнике PQR QS — биссектриса угла Q (S ∈ PR). Какое равенство верно?",
+  fig:{names:["Q","P","R","S"],XY:8,XZ:12,YZ:13},
+  opts:["PS : SR = QR : PQ","PS : SR = PQ : PR","PS : SR = PQ : QR","PS : SR = QS : QR"], ans:2,
+  answer:"C) PS : SR = PQ : QR",
+  sol:[["Биссектриса қасиеті бойынша QS биссектрисасы PR қабырғасын іргелес PQ және QR қабырғаларына пропорционал кесінділерге бөледі.",
+        "По свойству биссектрисы QS делит сторону PR на отрезки, пропорциональные прилежащим сторонам PQ и QR."],
+       ["PS кесіндісі PQ қабырғасына, SR кесіндісі QR қабырғасына іргелес. Сондықтан PS : SR = PQ : QR.",
+        "Отрезок PS прилежит к стороне PQ, отрезок SR — к стороне QR. Поэтому PS : SR = PQ : QR."]]},
+ {type:"mc",
+  text:"ABC үшбұрышында AD — A бұрышының биссектрисасы. AB = 4 см, AC = 10 см, BD = 2 см. DC кесіндісін табыңыз.",
+  ru:"В треугольнике ABC AD — биссектриса угла A. AB = 4 см, AC = 10 см, BD = 2 см. Найдите DC.",
+  fig:{names:["A","B","C","D"],XY:4,XZ:10,YZ:7,labels:{XY:"4",XZ:"10",YF:"2",FZ:"?"}},
+  opts:["3 см","5 см","6 см","8 см"], ans:1, answer:"B) 5 см",
+  sol:[["Биссектриса қасиеті: BD : DC = AB : AC.","Свойство биссектрисы: BD : DC = AB : AC."],
+       ["2 : DC = 4 : 10 ⇒ DC = 2 · 10 : 4 = 5 (см).","2 : DC = 4 : 10 ⇒ DC = 2 · 10 : 4 = 5 (см)."]]},
+ {type:"mc",
+  text:"ABC үшбұрышында AD — биссектриса. AB = 6 см, AC = 10 см, BC = 12 см. BD кесіндісін табыңыз.",
+  ru:"В треугольнике ABC AD — биссектриса. AB = 6 см, AC = 10 см, BC = 12 см. Найдите BD.",
+  fig:{names:["A","B","C","D"],XY:6,XZ:10,YZ:12,labels:{XY:"6",XZ:"10",YF:"?",YZ:"BC = 12"}},
+  opts:["4 см","6 см","7,5 см","4,5 см"], ans:3, answer:"D) 4,5 см",
+  sol:[["BD = x деп белгілейік, онда DC = 12 − x.","Обозначим BD = x, тогда DC = 12 − x."],
+       ["BD : DC = AB : AC ⇒ x : (12 − x) = 6 : 10.","BD : DC = AB : AC ⇒ x : (12 − x) = 6 : 10."],
+       ["10x = 6(12 − x) ⇒ 16x = 72 ⇒ x = 4,5 (см).","10x = 6(12 − x) ⇒ 16x = 72 ⇒ x = 4,5 (см)."],
+       ["Формуламен тексеру: BD = a·c / (b + c) = 12 · 6 : 16 = 4,5.","Проверка по формуле: BD = a·c / (b + c) = 12 · 6 : 16 = 4,5."]]},
+ {type:"mc",
+  text:"ABC үшбұрышында AD — A бұрышының биссектрисасы. Төмендегі теңдіктердің қайсысы дұрыс?",
+  ru:"В треугольнике ABC AD — биссектриса угла A. Какое из равенств верно?",
+  fig:{names:["A","B","C","D"],XY:7,XZ:11,YZ:12},
+  opts:["BD · AC = DC · AB","BD · AB = DC · AC","BD · DC = AB · AC","BD + DC = AB + AC"], ans:0, answer:"A) BD · AC = DC · AB",
+  sol:[["Биссектриса қасиеті: BD : DC = AB : AC.","Свойство биссектрисы: BD : DC = AB : AC."],
+       ["Пропорцияның негізгі қасиеті бойынша (шеткі мүшелердің көбейтіндісі ортаңғы мүшелердің көбейтіндісіне тең): BD · AC = DC · AB.",
+        "По основному свойству пропорции (произведение крайних членов равно произведению средних): BD · AC = DC · AB."]]},
+ {type:"mc",
+  text:"ABC үшбұрышында AD — биссектриса. AB = 12 см, BD = 4 см, DC = 5 см. AC қабырғасын табыңыз.",
+  ru:"В треугольнике ABC AD — биссектриса. AB = 12 см, BD = 4 см, DC = 5 см. Найдите AC.",
+  fig:{names:["A","B","C","D"],XY:12,XZ:15,YZ:9,labels:{XY:"12",XZ:"?",YF:"4",FZ:"5"}},
+  opts:["9,6 см","13 см","15 см","20 см"], ans:2, answer:"C) 15 см",
+  sol:[["BD : DC = AB : AC ⇒ 4 : 5 = 12 : AC.","BD : DC = AB : AC ⇒ 4 : 5 = 12 : AC."],
+       ["AC = 12 · 5 : 4 = 15 (см).","AC = 12 · 5 : 4 = 15 (см)."]]},
+ {type:"mc",
+  text:"ABC үшбұрышында AB = 5 см, AC = 20 см, AD — A бұрышының биссектрисасы. BD : DC қатынасын табыңыз.",
+  ru:"В треугольнике ABC AB = 5 см, AC = 20 см, AD — биссектриса угла A. Найдите отношение BD : DC.",
+  fig:{names:["A","B","C","D"],XY:5,XZ:20,YZ:18,labels:{XY:"5",XZ:"20"}},
+  opts:["4 : 1","1 : 4","1 : 2","1 : 5"], ans:1, answer:"B) 1 : 4",
+  sol:[["BD : DC = AB : AC = 5 : 20.","BD : DC = AB : AC = 5 : 20."],
+       ["Қатынасты 5-ке қысқартамыз: 5 : 20 = 1 : 4.","Сокращаем на 5: 5 : 20 = 1 : 4."]]},
+ {type:"mc",
+  text:"ABC үшбұрышында AD — биссектриса, AB : AC = 2 : 5, BC = 28 см. BD кесіндісін табыңыз.",
+  ru:"В треугольнике ABC AD — биссектриса, AB : AC = 2 : 5, BC = 28 см. Найдите BD.",
+  fig:{names:["A","B","C","D"],XY:10,XZ:25,YZ:28,labels:{YF:"?",YZ:"BC = 28"}},
+  opts:["20 см","14 см","10 см","8 см"], ans:3, answer:"D) 8 см",
+  sol:[["BD : DC = AB : AC = 2 : 5.","BD : DC = AB : AC = 2 : 5."],
+       ["BC қабырғасы 2 + 5 = 7 тең бөлікке бөлінеді: бір бөлік = 28 : 7 = 4 см.","BC делится на 2 + 5 = 7 равных частей: одна часть = 28 : 7 = 4 см."],
+       ["BD = 2 · 4 = 8 (см), DC = 5 · 4 = 20 (см).","BD = 2 · 4 = 8 (см), DC = 5 · 4 = 20 (см)."]]},
+ {type:"mc",
+  text:"ABC тікбұрышты үшбұрышында ∠C = 90°, AC = 9 см, BC = 12 см, AB = 15 см. AD — A бұрышының биссектрисасы (D ∈ BC). CD кесіндісін табыңыз.",
+  ru:"В прямоугольном треугольнике ABC ∠C = 90°, AC = 9 см, BC = 12 см, AB = 15 см. AD — биссектриса угла A (D ∈ BC). Найдите CD.",
+  fig:{names:["A","C","B","D"],XY:9,XZ:15,YZ:12,right:"Y",labels:{XY:"9",XZ:"15",YF:"?"}},
+  opts:["4,5 см","6 см","3 см","7,5 см"], ans:0, answer:"A) 4,5 см",
+  sol:[["AD биссектрисасы BC катетін бөледі: CD : DB = AC : AB = 9 : 15 = 3 : 5.",
+        "Биссектриса AD делит катет BC: CD : DB = AC : AB = 9 : 15 = 3 : 5."],
+       ["BC = 3 + 5 = 8 бөлік, бір бөлік = 12 : 8 = 1,5 см.","BC = 8 частей, одна часть = 12 : 8 = 1,5 см."],
+       ["CD = 3 · 1,5 = 4,5 (см).","CD = 3 · 1,5 = 4,5 (см)."]]},
+ {type:"num",
+  text:"ABC үшбұрышында AD — A бұрышының биссектрисасы. AB = 12 см, AC = 18 см, BC = 15 см. BD кесіндісінің ұзындығын табыңыз (см).",
+  ru:"В треугольнике ABC AD — биссектриса угла A. AB = 12 см, AC = 18 см, BC = 15 см. Найдите длину BD (см).",
+  fig:{names:["A","B","C","D"],XY:12,XZ:18,YZ:15,labels:{XY:"12",XZ:"18",YF:"?",YZ:"BC = 15"}},
+  ans:6, answer:"BD = 6 см",
+  sol:[["BD : DC = AB : AC = 12 : 18 = 2 : 3.","BD : DC = AB : AC = 12 : 18 = 2 : 3."],
+       ["BC = 2 + 3 = 5 бөлік, бір бөлік = 15 : 5 = 3 см.","BC = 5 частей, одна часть = 15 : 5 = 3 см."],
+       ["BD = 2 · 3 = 6 (см), DC = 9 см.","BD = 2 · 3 = 6 (см), DC = 9 см."]]},
+ {type:"num",
+  text:"ABC үшбұрышында AD — A бұрышының биссектрисасы. BD = 4 см, DC = 6 см, үшбұрыштың периметрі 35 см. AC қабырғасын табыңыз (см).",
+  ru:"В треугольнике ABC AD — биссектриса угла A. BD = 4 см, DC = 6 см, периметр треугольника 35 см. Найдите AC (см).",
+  fig:{names:["A","B","C","D"],XY:10,XZ:15,YZ:10,labels:{YF:"4",FZ:"6",XZ:"?"}},
+  ans:15, answer:"AC = 15 см",
+  sol:[["BC = BD + DC = 4 + 6 = 10 см.","BC = BD + DC = 4 + 6 = 10 см."],
+       ["AB + AC = P − BC = 35 − 10 = 25 см.","AB + AC = P − BC = 35 − 10 = 25 см."],
+       ["Биссектриса қасиеті: AB : AC = BD : DC = 4 : 6 = 2 : 3.","Свойство биссектрисы: AB : AC = BD : DC = 4 : 6 = 2 : 3."],
+       ["25 см-ді 2 + 3 = 5 бөлікке бөлеміз: бір бөлік = 5 см. AB = 10 см, AC = 15 см.","Делим 25 см на 5 частей: одна часть = 5 см. AB = 10 см, AC = 15 см."]]}
+];
+
+document.getElementById("thFig").innerHTML=triSVG({names:["A","B","C","D"],XY:7,XZ:11,YZ:12,labels:{XY:"c",XZ:"b",YF:"m",FZ:"n",YZ:"BC = a"}});
+
+const box=document.getElementById("tasks"), nav=document.getElementById("nav");
+T.forEach((q,i)=>{
+  const n=i+1;
+  nav.insertAdjacentHTML("beforeend",`<a href="#t${n}" id="nav${n}">${n}</a>`);
+  const solHtml=q.sol.map(s=>`<p>${s[0]}</p><p class="ru">${s[1]}</p>`).join("")+`<p><b>Жауабы:</b> ${q.answer}</p><p class="ru">Ответ: ${q.answer}</p>`;
+  const body=q.type==="mc"
+    ? `<div class="opts">${q.opts.map((o,k)=>`<div class="opt" data-k="${k}"><span class="let">${LET[k]})</span><span>${o}</span></div>`).join("")}</div>`
+    : `<div class="numrow"><span>Жауабы <span class="ru">(ответ)</span>:</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="санды енгізіңіз"></div>`;
+  box.insertAdjacentHTML("beforeend",`
+  <section class="card task" id="t${n}">
+    <div class="qhead">${n}-тапсырма · ${q.type==="mc"?"бір дұрыс жауапты таңдаңыз <span class='ru'>(выберите один ответ)</span>":"жауапты сан түрінде енгізіңіз <span class='ru'>(введите число)</span>"}</div>
+    <p class="qtext">${q.text}</p>
+    <p class="ru">${q.ru}</p>
+    <div class="fig">${triSVG(q.fig)}</div>
+    ${body}
+    <div class="msg"></div>
+    <div class="btns">
+      <button class="btn main b-check" disabled>Тексеру</button>
+      <button class="btn b-ans">Жауабын көрсету</button>
+      <button class="btn b-sol">Шешімді толық көрсету</button>
+      <button class="btn reset b-hide">Жасыру</button>
+    </div>
+    <div class="ans hidden"><b>Жауабы:</b> ${q.answer}<div class="ru">Ответ: ${q.answer}</div></div>
+    <div class="sol hidden"><b>Шешуі</b> <span class="ru">(решение)</span>${solHtml}</div>
+  </section>`);
+  setup(document.getElementById("t"+n),q,n);
+});
+
+function setup(el,q,n){
+  const msg=el.querySelector(".msg"), chk=el.querySelector(".b-check"),
+        ans=el.querySelector(".ans"), sol=el.querySelector(".sol");
+  const opts=[...el.querySelectorAll(".opt")], inp=el.querySelector("input");
+  let sel=null, done=false;
+
+  const setMsg=(t,c)=>{msg.className="msg "+(c||"");msg.innerHTML=t;};
+  const finish=(markRight)=>{
+    done=true; chk.disabled=true;
+    opts.forEach(o=>o.classList.add("locked"));
+    if(inp) inp.disabled=true;
+    if(markRight){
+      if(opts.length){opts.forEach(o=>o.classList.remove("sel"));opts[q.ans].classList.add("right");}
+      if(inp){inp.classList.remove("wrong");inp.classList.add("right");}
+      document.getElementById("nav"+n).classList.add("ok");
+    }
+  };
+
+  opts.forEach(o=>o.onclick=()=>{
+    if(done||o.classList.contains("wrong"))return;
+    opts.forEach(x=>x.classList.remove("sel")); o.classList.add("sel");
+    sel=+o.dataset.k; chk.disabled=false;
+  });
+  if(inp){
+    inp.addEventListener("input",()=>{
+      inp.classList.remove("wrong"); if(!done)setMsg("");
+      const v=inp.value.trim().replace(",",".");
+      chk.disabled=done||v===""||isNaN(Number(v));
+    });
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!chk.disabled)chk.click();});
+  }
+
+  chk.onclick=()=>{
+    if(done)return;
+    if(q.type==="mc"){
+      if(sel===null)return;
+      const o=opts[sel];
+      if(sel===q.ans){
+        setMsg("Дұрыс! <span class='ru'>Верно!</span>","ok"); finish(true); sol.classList.remove("hidden");
+      }else{
+        o.classList.remove("sel"); o.classList.add("wrong");
+        setMsg("Қате. Басқа жауапты ұсыныңыз. <span class='ru'>Неверно. Предложите другой ответ.</span>","bad");
+        sel=null; chk.disabled=true;
+      }
+    }else{
+      const v=Number(inp.value.trim().replace(",","."));
+      if(Math.abs(v-q.ans)<0.01){
+        setMsg("Дұрыс! <span class='ru'>Верно!</span>","ok"); finish(true); sol.classList.remove("hidden");
+      }else{
+        inp.classList.add("wrong");
+        setMsg("Қате. Басқа жауапты ұсыныңыз. <span class='ru'>Неверно. Предложите другой ответ.</span>","bad");
+        chk.disabled=true;
+      }
+    }
+  };
+
+  el.querySelector(".b-ans").onclick=()=>{ans.classList.remove("hidden"); finish(true);};
+  el.querySelector(".b-sol").onclick=()=>{sol.classList.remove("hidden"); finish(true);};
+  el.querySelector(".b-hide").onclick=()=>{
+    done=false; sel=null; chk.disabled=true; setMsg("");
+    ans.classList.add("hidden"); sol.classList.add("hidden");
+    opts.forEach(o=>o.className="opt");
+    if(inp){inp.disabled=false;inp.value="";inp.className="";}
+    document.getElementById("nav"+n).classList.remove("ok");
+  };
+}
+</script>
+</body></html>
